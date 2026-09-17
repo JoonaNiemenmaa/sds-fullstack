@@ -49,17 +49,19 @@ const Create = () => {
         <>
             <form action={addSet}>
                 <label htmlFor="exercise">Exercise</label>
-                {user.exercises.map((exercise, index) => (
-                    <div key={index}>
-                        <input
-                            id={exercise}
-                            name="exercise"
-                            value={exercise}
-                            type="radio"
-                        />
-                        <label htmlFor={exercise}>{exercise}</label>
-                    </div>
-                ))}
+                {user
+                    ? user.exercises.map((exercise, index) => (
+                          <div key={index}>
+                              <input
+                                  id={exercise}
+                                  name="exercise"
+                                  value={exercise}
+                                  type="radio"
+                              />
+                              <label htmlFor={exercise}>{exercise}</label>
+                          </div>
+                      ))
+                    : null}
 
                 <label htmlFor="reps">Reps</label>
                 <input name="reps" type="number" />
