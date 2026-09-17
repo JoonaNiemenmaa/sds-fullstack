@@ -34,7 +34,7 @@ const CheckLogin = ({ setUser }) => {
             console.log(user);
             if (!user) navigate("/login");
         });
-    }, [navigate, user]);
+    }, [navigate, user, setUser]);
 
     return <Outlet />;
 };
