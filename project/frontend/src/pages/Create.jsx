@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import config from "../config";
+import config from "../constants";
 import { useNavigate } from "react-router";
 import AuthContext from "../AuthContext";
 

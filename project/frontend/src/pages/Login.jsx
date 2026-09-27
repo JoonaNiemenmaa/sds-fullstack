@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import config from "../config";
+import constants from "../constants";
 
 const Login = ({ setUser }) => {
     const navigate = useNavigate();
@@ -10,7 +10,7 @@ const Login = ({ setUser }) => {
 
         if (!username || !password) return;
 
-        const url = `${config.base_url}/api/auth/login`;
+        const url = `${constants.base_url}/api/auth/login`;
 
         const opts = {
             method: "POST",

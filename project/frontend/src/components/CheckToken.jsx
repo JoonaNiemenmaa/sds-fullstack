@@ -1,7 +1,7 @@
 import { useContext, useEffect } from "react";
 import { Outlet, useNavigate } from "react-router";
 import AuthContext from "../AuthContext";
-import config from "../config";
+import constants from "../constants";
 
 const CheckLogin = ({ setUser }) => {
     const navigate = useNavigate();
@@ -12,7 +12,7 @@ const CheckLogin = ({ setUser }) => {
 
         const fetchUser = async () => {
             try {
-                const url = `${config.base_url}/api/auth/user`;
+                const url = `${constants.base_url}/api/auth/user`;
 
                 const response = await fetch(url, {
                     credentials: "include",

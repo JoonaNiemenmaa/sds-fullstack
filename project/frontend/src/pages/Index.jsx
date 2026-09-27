@@ -2,7 +2,7 @@ import { Link, useNavigate } from "react-router";
 import { useContext, useEffect, useState } from "react";
 
 import AuthContext from "../AuthContext";
-import config from "../config";
+import constants from "../constants";
 import Card from "../components/Card";
 
 const Index = () => {
@@ -14,7 +14,7 @@ const Index = () => {
         if (!user) return;
 
         const fetchWorkouts = async () => {
-            const url = `${config.base_url}/api/workout`;
+            const url = `${constants.base_url}/api/workout`;
             try {
                 const response = await fetch(url, {
                     credentials: "include",

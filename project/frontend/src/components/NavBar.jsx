@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { Link } from "react-router";
 
 import AuthContext from "../AuthContext";
-import config from "../config";
+import constants from "../constants";
 
 const NavBar = ({ setUser }) => {
     const token = useContext(AuthContext);
@@ -15,7 +15,7 @@ const NavBar = ({ setUser }) => {
                 <button
                     type="button"
                     onClick={async () => {
-                        const url = `${config.base_url}/api/auth/logout`;
+                        const url = `${constants.base_url}/api/auth/logout`;
                         const response = await fetch(url, {
                             method: "POST",
                             credentials: "include",
