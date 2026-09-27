@@ -7,7 +7,7 @@ import Register from "./pages/Register";
 import AuthContext from "./AuthContext";
 import NavBar from "./components/NavBar";
 import Create from "./pages/Create";
-import CheckLogin from "./components/CheckToken";
+import CheckLogin from "./components/CheckLogin";
 
 const App = () => {
     const [user, setUser] = useState(null);
