@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router";
 import constants from "../constants";
 
+import "../form.css";
+
 const Login = ({ setUser }) => {
     const navigate = useNavigate();
 
@@ -36,14 +38,20 @@ const Login = ({ setUser }) => {
     };
 
     return (
-        <form action={onLogin}>
-            <label htmlFor="username">Username</label>
-            <input name="username" type="text"></input>
+        <form className="login-form" action={onLogin}>
+            <h3 className="form-header">Login</h3>
 
-            <label htmlFor="username">Password</label>
-            <input name="password" type="password"></input>
+            <div className="form-input">
+                <label htmlFor="username">Username</label>
+                <input name="username" type="text"></input>
+            </div>
 
-            <button>Login</button>
+            <div className="form-input">
+                <label htmlFor="password">Password</label>
+                <input name="password" type="password"></input>
+            </div>
+
+            <button className="form-button">Login</button>
         </form>
     );
 };

@@ -1,0 +1,43 @@
+.content {
+    width: min-content;
+    margin: auto;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: FreeSans, sans-serif;
+    font-size: 16px;
+}
+
+button {
+    padding: 4px 4px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.navbar {
+    height: 60px;
+    padding: 4px 4px;
+
+    font-size: 20px;
+
+    background-color: red;
+
+    * {
+        margin: 4px 8px;
+    }
+
+    a {
+        font-weight: bold;
+    }
+
+    .link {
+        color: white;
+        text-decoration: none;
+    }
+}

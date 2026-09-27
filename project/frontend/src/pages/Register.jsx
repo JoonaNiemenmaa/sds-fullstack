@@ -1,6 +1,8 @@
 import { useNavigate } from "react-router";
 import constants from "../constants";
 
+import "../form.css";
+
 const Register = () => {
     const navigate = useNavigate();
 
@@ -34,17 +36,25 @@ const Register = () => {
     };
 
     return (
-        <form action={onRegister}>
-            <label htmlFor="username">Username</label>
-            <input name="username" type="text"></input>
+        <form className="register-form" action={onRegister}>
+            <h3 className="form-header">Register</h3>
 
-            <label htmlFor="password">Password</label>
-            <input name="password" type="password"></input>
+            <div className="form-input">
+                <label htmlFor="username">Username</label>
+                <input name="username" type="text"></input>
+            </div>
 
-            <label htmlFor="confirmPassword">Password</label>
-            <input name="confirmPassword" type="password"></input>
+            <div className="form-input">
+                <label htmlFor="password">Password</label>
+                <input name="password" type="password"></input>
+            </div>
 
-            <button>Register</button>
+            <div className="form-input">
+                <label htmlFor="confirmPassword">Confirm password</label>
+                <input name="confirmPassword" type="password"></input>
+            </div>
+
+            <button className="form-button">Register</button>
         </form>
     );
 };

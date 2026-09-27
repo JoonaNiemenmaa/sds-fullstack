@@ -9,6 +9,8 @@ import NavBar from "./components/NavBar";
 import Create from "./pages/Create";
 import CheckLogin from "./components/CheckLogin";
 
+import "./style.css";
+
 const App = () => {
     const [user, setUser] = useState(null);
 
@@ -16,17 +18,22 @@ const App = () => {
         <BrowserRouter>
             <AuthContext value={user}>
                 <NavBar setUser={setUser} />
-                <Routes>
-                    <Route
-                        path="/login"
-                        element={<Login setUser={setUser} />}
-                    />
-                    <Route path="/register" element={<Register />} />
-                    <Route path="/" element={<CheckLogin setUser={setUser} />}>
-                        <Route index element={<Index />} />
-                        <Route path="create" element={<Create />} />
-                    </Route>
-                </Routes>
+                <div className="content">
+                    <Routes>
+                        <Route
+                            path="/login"
+                            element={<Login setUser={setUser} />}
+                        />
+                        <Route path="/register" element={<Register />} />
+                        <Route
+                            path="/"
+                            element={<CheckLogin setUser={setUser} />}
+                        >
+                            <Route index element={<Index />} />
+                            <Route path="create" element={<Create />} />
+                        </Route>
+                    </Routes>
+                </div>
             </AuthContext>
         </BrowserRouter>
     );

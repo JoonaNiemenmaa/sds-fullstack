@@ -7,10 +7,16 @@ import constants from "../constants";
 const NavBar = ({ setUser }) => {
     const token = useContext(AuthContext);
     return (
-        <nav>
-            <Link to={"/"}>Index</Link>
-            <Link to={"/login"}>Login</Link>
-            <Link to={"/register"}>Register</Link>
+        <nav class="navbar">
+            <Link class="link" to={"/"}>
+                Index
+            </Link>
+            <Link class="link" to={"/login"}>
+                Login
+            </Link>
+            <Link class="link" to={"/register"}>
+                Register
+            </Link>
             {token ? (
                 <button
                     type="button"
