@@ -1,7 +1,7 @@
-import { useNavigate } from "react-router";
+import { useNavigate, Link } from "react-router";
 import constants from "../constants";
 
-import "../form.css";
+import "../auth.css";
 
 const Register = () => {
     const navigate = useNavigate();
@@ -55,6 +55,13 @@ const Register = () => {
             </div>
 
             <button className="form-button">Register</button>
+
+            <p>
+                {"Already have an account? "}
+                <Link style={{ margin: "0px" }} to="/login">
+                    Log in
+                </Link>
+            </p>
         </form>
     );
 };

@@ -1,0 +1,33 @@
+.login-form *,
+.register-form * {
+    margin: 16px;
+}
+
+.login-form,
+.register-form {
+    width: 200px;
+}
+
+.form-input label {
+    margin: 0px;
+    display: block;
+}
+
+.form-input input {
+    margin: 0px;
+    display: block;
+}
+
+.form-button {
+    display: block;
+    width: 180px;
+}
+
+.form-header {
+    text-align: center;
+}
+
+p {
+    font-size: 14px;
+    text-align: center;
+}

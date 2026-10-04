@@ -1,0 +1,29 @@
+.index-buttons,
+.workout-cards {
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+}
+
+.history-header {
+    margin: 8px;
+}
+
+.workout-card {
+    margin: 8px;
+    padding: 8px;
+
+    border-radius: 8px;
+    border: 2px solid lightgray;
+
+    box-shadow: 2px 2px 5px black;
+}
+
+.workout-card ol li {
+    margin-left: 16px;
+    font-size: 14px;
+}
+
+.workout-card * {
+    padding: 2px;
+}

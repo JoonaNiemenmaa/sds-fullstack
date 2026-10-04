@@ -5,7 +5,9 @@ import AuthContext from "../AuthContext";
 import constants from "../constants";
 import Card from "../components/Card";
 
-const Index = () => {
+import "../history.css";
+
+const History = () => {
     const navigate = useNavigate();
     const user = useContext(AuthContext);
     const [workouts, setWorkouts] = useState([]);
@@ -31,10 +33,8 @@ const Index = () => {
 
     return (
         <>
-            <div>
-                <Link to="/create">Start workout</Link>
-            </div>
-            <div>
+            <h2 className="history-header">History</h2>
+            <div className="workout-cards">
                 {workouts.map((workout, index) => (
                     <Card key={index} workout={workout} />
                 ))}
@@ -43,4 +43,4 @@ const Index = () => {
     );
 };
 
-export default Index;
+export default History;

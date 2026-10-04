@@ -4,21 +4,24 @@ import { Link } from "react-router";
 import AuthContext from "../AuthContext";
 import constants from "../constants";
 
+import "../navbar.css";
+
 const NavBar = ({ setUser }) => {
-    const token = useContext(AuthContext);
+    const user = useContext(AuthContext);
     return (
         <nav class="navbar">
-            <Link class="link" to={"/"}>
-                Index
-            </Link>
-            <Link class="link" to={"/login"}>
-                Login
-            </Link>
-            <Link class="link" to={"/register"}>
-                Register
-            </Link>
-            {token ? (
+            <h1>Workout Tracker</h1>
+            <div className="nav-links">
+                {user ? (
+                    <>
+                        <Link to="/">History</Link>
+                        <Link to="/create">Start workout</Link>
+                    </>
+                ) : null}
+            </div>
+            {user ? (
                 <button
+                    className="logout-button"
                     type="button"
                     onClick={async () => {
                         const url = `${constants.base_url}/api/auth/logout`;
@@ -31,7 +34,9 @@ const NavBar = ({ setUser }) => {
                 >
                     Logout
                 </button>
-            ) : null}
+            ) : (
+                <div></div>
+            )}
         </nav>
     );
 };

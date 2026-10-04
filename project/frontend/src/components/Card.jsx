@@ -1,14 +1,14 @@
 const Card = ({ workout }) => {
+    const date = new Date(workout.createdAt);
     return (
-        <div>
-            <h3>Workout</h3>
-            <ul>
+        <div className="workout-card">
+            <h5>Workout on {date.toLocaleString()}</h5>
+            <h5>Sets</h5>
+            <ol>
                 {workout.sets.map((set, index) => (
-                    <li key={index}>
-                        <p>{`${set.exercise} ${set.reps} reps`}</p>
-                    </li>
+                    <li key={index}>{`${set.exercise} ${set.reps} reps`}</li>
                 ))}
-            </ul>
+            </ol>
         </div>
     );
 };

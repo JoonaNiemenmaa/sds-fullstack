@@ -56,6 +56,7 @@ const Create = () => {
                                   id={exercise}
                                   name="exercise"
                                   value={exercise}
+                                  opencode
                                   type="radio"
                               />
                               <label htmlFor={exercise}>{exercise}</label>

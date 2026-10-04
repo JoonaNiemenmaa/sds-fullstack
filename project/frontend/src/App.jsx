@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes } from "react-router";
 import { useState } from "react";
 
-import Index from "./pages/Index";
+import History from "./pages/History";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import AuthContext from "./AuthContext";
@@ -29,7 +29,7 @@ const App = () => {
                             path="/"
                             element={<CheckLogin setUser={setUser} />}
                         >
-                            <Route index element={<Index />} />
+                            <Route index element={<History />} />
                             <Route path="create" element={<Create />} />
                         </Route>
                     </Routes>

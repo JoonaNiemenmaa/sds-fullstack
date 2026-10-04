@@ -1,0 +1,28 @@
+nav {
+    border-bottom: 2px solid lightgray;
+
+    display: grid;
+    align-items: center;
+
+    grid-template-columns: 30% auto 30%;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+}
+
+.nav-links a {
+    margin: 8px;
+    font-size: 18px;
+}
+
+h1 {
+    margin: 8px;
+    justify-self: left;
+}
+
+.logout-button {
+    margin: 8px;
+    justify-self: right;
+}
