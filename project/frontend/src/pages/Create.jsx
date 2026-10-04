@@ -5,7 +5,9 @@ import AuthContext from "../AuthContext";
 
 const Create = () => {
     const user = useContext(AuthContext);
-    const [sets, setSets] = useState([]);
+    const [sets, setSets] = useState(
+        JSON.parse(localStorage.getItem("sets")) || [],
+    );
     const navigate = useNavigate();
 
     const addSet = (formData) => {
@@ -23,6 +25,7 @@ const Create = () => {
             rest: rest,
         });
 
+        localStorage.setItem("sets", JSON.stringify(newSets));
         setSets(newSets);
     };
 
@@ -42,6 +45,8 @@ const Create = () => {
 
         if (!response.ok) return;
 
+        localStorage.setItem("sets", null);
+
         navigate("/");
     };
 
@@ -56,7 +61,6 @@ const Create = () => {
                                   id={exercise}
                                   name="exercise"
                                   value={exercise}
-                                  opencode
                                   type="radio"
                               />
                               <label htmlFor={exercise}>{exercise}</label>
