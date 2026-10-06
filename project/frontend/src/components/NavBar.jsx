@@ -9,7 +9,7 @@ import "../navbar.css";
 const NavBar = ({ setUser }) => {
     const user = useContext(AuthContext);
     return (
-        <nav class="navbar">
+        <nav className="navbar">
             <h1>Workout Tracker</h1>
             <div className="nav-links">
                 {user ? (
