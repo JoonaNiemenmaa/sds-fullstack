@@ -9,13 +9,34 @@ const workoutSchema = new Schema(
                 exercise: {
                     type: String,
                     required: true,
-                    validate: async function (exercise) {
-                        const user = await User.findById(this.parent().trainee);
-                        return user.exercises.includes(exercise);
+                    validate: {
+                        validator: async function (exercise) {
+                            const user = await User.findById(
+                                this.parent().trainee,
+                            );
+                            return user.exercises.includes(exercise);
+                        },
+                        message: "Exercise does not exist",
                     },
                 },
-                reps: { type: Number, required: true },
-                rest: { type: Number, required: true },
+                reps: {
+                    type: Number,
+                    min: [1, "Reps must be greater than one"],
+                    validate: {
+                        validator: Number.isInteger,
+                        message: "Must be a whole number",
+                    },
+                    required: true,
+                },
+                rest: {
+                    type: Number,
+                    min: [1, "Rest time must be longer than one second"],
+                    validate: {
+                        validator: Number.isInteger,
+                        message: "Must be a whole number",
+                    },
+                    required: true,
+                },
             },
         ],
     },

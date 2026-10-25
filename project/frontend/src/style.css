@@ -5,16 +5,58 @@
 }
 
 body {
-    font-family: FreeSans, sans-serif;
+    font-family: Roboto, FreeSans, sans-serif;
     font-size: 16px;
+
+    background-color: var(--background);
+    color: var(--foreground);
 }
 
 .content {
     width: min-content;
+    max-width: 100%;
     margin: auto;
 }
 
 button {
-    padding: 4px;
+    font-size: 16px;
     font-weight: bold;
+
+    padding: 12px;
+
+    border: none;
+    border-radius: 4px;
+
+    background-color: var(--blue);
+}
+
+button:focus {
+    outline-color: var(--cyan);
+}
+
+input {
+    font-size: 16px;
+
+    color: var(--foreground);
+
+    padding: 4px;
+    height: 30px;
+
+    white-space: nowrap;
+    background-color: var(--background-alt);
+
+    border: none;
+    border-radius: 4px;
+}
+
+:focus {
+    outline: 2px solid var(--foreground);
+}
+
+a {
+    color: var(--cyan);
+}
+
+a:hover {
+    color: var(--blue);
 }

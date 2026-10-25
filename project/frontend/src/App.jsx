@@ -10,6 +10,7 @@ import Create from "./pages/Create";
 import CheckLogin from "./components/CheckLogin";
 
 import "./style.css";
+import "./colors.css";
 
 const App = () => {
     const [user, setUser] = useState(null);

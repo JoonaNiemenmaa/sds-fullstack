@@ -5,22 +5,25 @@
 
 .login-form,
 .register-form {
-    width: 200px;
+    margin: auto;
+    width: min(200px, 100%);
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
 }
 
 .form-input label {
     margin: 0px;
-    display: block;
 }
 
 .form-input input {
     margin: 0px;
-    display: block;
 }
 
 .form-button {
-    display: block;
-    width: 180px;
+    width: min(180px, 100%);
 }
 
 .form-header {

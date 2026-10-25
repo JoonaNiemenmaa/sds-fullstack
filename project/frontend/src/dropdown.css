@@ -1,0 +1,31 @@
+.dropdown {
+    position: relative;
+
+    padding: 4px;
+    border-radius: 4px;
+
+    background-color: var(--background-alt);
+}
+
+.dropdown-menu {
+    display: none;
+
+    position: absolute;
+    top: 100%;
+    left: -1px;
+
+    padding: 4px;
+    border-radius: 4px;
+
+    background-color: inherit;
+    list-style: none;
+}
+
+.dropdown-choice:hover {
+    background-color: var(--background);
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown-menu:hover {
+    display: block;
+}

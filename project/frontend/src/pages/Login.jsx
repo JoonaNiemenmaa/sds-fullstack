@@ -2,9 +2,12 @@ import { Link, useNavigate } from "react-router";
 import constants from "../constants";
 
 import "../auth.css";
+import { useState } from "react";
+import Error from "../components/Errors";
 
 const Login = ({ setUser }) => {
     const navigate = useNavigate();
+    const [error, setError] = useState("");
 
     const onLogin = async (formData) => {
         const username = formData.get("username");
@@ -28,7 +31,11 @@ const Login = ({ setUser }) => {
 
         const response = await fetch(url, opts);
 
-        if (!response.ok) return;
+        if (!response.ok) {
+            const error = await response.json();
+            setError(error.message);
+            return;
+        }
 
         const user = await response.json();
 
@@ -52,6 +59,8 @@ const Login = ({ setUser }) => {
             </div>
 
             <button className="form-button">Login</button>
+
+            <Error error={error} />
 
             <p>
                 {"No account? "}

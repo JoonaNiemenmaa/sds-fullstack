@@ -1,5 +1,7 @@
 nav {
-    border-bottom: 2px solid lightgray;
+    padding: 8px;
+    margin-bottom: 16px;
+    background-color: var(--background-alt);
 
     display: grid;
     align-items: center;

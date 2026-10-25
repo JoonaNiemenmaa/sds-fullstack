@@ -1,6 +1,7 @@
 .index-buttons,
 .workout-cards {
-    width: 800px;
+    width: 300px;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -13,10 +14,10 @@
     margin: 8px;
     padding: 8px;
 
-    border-radius: 8px;
-    border: 2px solid lightgray;
+    background-color: var(--background-alt);
 
-    box-shadow: 2px 2px 5px black;
+    border-radius: 4px;
+    border: 2px solid var(--foreground);
 }
 
 .workout-card ol li {

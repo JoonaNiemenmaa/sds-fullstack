@@ -7,9 +7,6 @@ const workout = Router();
 workout.post("/", authorize, async (request, response) => {
     const sets = request.body;
 
-    console.log(sets);
-    console.log(!sets);
-
     const workout = new Workout({
         trainee: request.user.userId,
         sets: sets,
@@ -19,7 +16,10 @@ workout.post("/", authorize, async (request, response) => {
         await workout.save();
         return response.status(201).send(workout);
     } catch (error) {
-        return response.status(400).send({ message: error.message });
+        console.error(error);
+        const errors = Object.values(error.errors);
+        const message = errors.length > 0 ? errors[0].message : error.message;
+        return response.status(400).send({ message: message });
     }
 });
 

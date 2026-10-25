@@ -1,10 +1,14 @@
 import { useNavigate, Link } from "react-router";
+import { useState } from "react";
+
+import Error from "../components/Errors";
 import constants from "../constants";
 
 import "../auth.css";
 
 const Register = () => {
     const navigate = useNavigate();
+    const [error, setError] = useState("");
 
     const onRegister = async (formData) => {
         const username = formData.get("username");
@@ -30,7 +34,11 @@ const Register = () => {
 
         const response = await fetch(url, opts);
 
-        if (!response.ok) return;
+        if (!response.ok) {
+            const error = await response.json();
+            setError(error.message);
+            return;
+        }
 
         navigate("/login");
     };
@@ -55,6 +63,8 @@ const Register = () => {
             </div>
 
             <button className="form-button">Register</button>
+
+            <Error error={error} />
 
             <p>
                 {"Already have an account? "}

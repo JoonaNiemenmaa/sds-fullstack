@@ -2,16 +2,21 @@ import { useContext, useState } from "react";
 import config from "../constants";
 import { useNavigate } from "react-router";
 import AuthContext from "../AuthContext";
+import Dropdown from "../components/Dropdown";
+
+import "../create.css";
+import Error from "../components/Errors";
 
 const Create = () => {
     const user = useContext(AuthContext);
     const [sets, setSets] = useState(
         JSON.parse(localStorage.getItem("sets")) || [],
     );
+    const [error, setError] = useState("");
     const navigate = useNavigate();
 
     const addSet = (formData) => {
-        const exercise = formData.get("exercise");
+        const exercise = choice;
         const reps = parseInt(formData.get("reps"));
         const rest = parseInt(formData.get("rest"));
 
@@ -32,8 +37,6 @@ const Create = () => {
     const finishWorkout = async () => {
         if (sets.length === 0) return;
 
-        console.log(sets);
-
         const response = await fetch(`${config.base_url}/api/workout`, {
             method: "POST",
             credentials: "include",
@@ -43,57 +46,64 @@ const Create = () => {
             body: JSON.stringify(sets),
         });
 
-        if (!response.ok) return;
+        if (!response.ok) {
+            const json = await response.json();
+            console.log(json);
+            setError(json.message);
+            return;
+        }
 
         localStorage.setItem("sets", null);
 
         navigate("/");
     };
 
+    const [choice, setChoice] = useState(
+        user ? user.exercises[0] : "Placeholder",
+    );
+
     return (
         <>
-            <form action={addSet}>
-                <label htmlFor="exercise">Exercise</label>
-                {user
-                    ? user.exercises.map((exercise, index) => (
-                          <div key={index}>
-                              <input
-                                  id={exercise}
-                                  name="exercise"
-                                  value={exercise}
-                                  type="radio"
-                              />
-                              <label htmlFor={exercise}>{exercise}</label>
-                          </div>
-                      ))
-                    : null}
+            <form className="create-form" action={addSet}>
+                <Dropdown
+                    choices={user ? user.exercises : []}
+                    currentChoice={choice}
+                    setChoice={setChoice}
+                />
 
-                <label htmlFor="reps">Reps</label>
-                <input name="reps" type="number" />
+                <input placeholder="reps" name="reps" type="number" />
 
-                <label htmlFor="rest">Rest (s)</label>
-                <input name="rest" type="number" />
+                <input placeholder="rest (s)" name="rest" type="number" />
 
                 <button>Add set</button>
             </form>
-            <table>
+            <table className="sets-table">
                 <thead>
                     <tr>
-                        <th scope="col">Set</th>
-                        <th scope="col">Exercise</th>
-                        <th scope="col">Reps</th>
-                        <th scope="col">Rest</th>
+                        <th className="sets-table-head" scope="col">
+                            Set
+                        </th>
+                        <th className="sets-table-head" scope="col">
+                            Exercise
+                        </th>
+                        <th className="sets-table-head" scope="col">
+                            Reps
+                        </th>
+                        <th className="sets-table-head" scope="col">
+                            Rest
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
                     {sets.map((set, index) => (
-                        <tr key={index}>
-                            <td>{index + 1}</td>
-                            <td>{set.exercise}</td>
-                            <td>{set.reps}</td>
-                            <td>{`${set.rest}s`}</td>
-                            <td>
+                        <tr className="sets-table-row" key={index}>
+                            <td className="sets-table-data">{index + 1}</td>
+                            <td className="sets-table-data">{set.exercise}</td>
+                            <td className="sets-table-data">{set.reps}</td>
+                            <td className="sets-table-data">{`${set.rest}s`}</td>
+                            <td className="sets-table-data">
                                 <button
+                                    className="delete-set-button"
                                     onClick={() => {
                                         setSets(sets.filter((s) => s !== set));
                                     }}
@@ -106,9 +116,14 @@ const Create = () => {
                 </tbody>
             </table>
 
-            <button type="button" onClick={finishWorkout}>
+            <button
+                className="finish-button"
+                type="button"
+                onClick={finishWorkout}
+            >
                 Finish Workout
             </button>
+            <Error error={error} />
         </>
     );
 };
