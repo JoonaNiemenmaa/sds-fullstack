@@ -52,11 +52,3 @@ input {
 :focus {
     outline: 2px solid var(--foreground);
 }
-
-a {
-    color: var(--cyan);
-}
-
-a:hover {
-    color: var(--blue);
-}
