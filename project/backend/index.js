@@ -20,10 +20,10 @@ app.use(express.json());
 app.use(cookieParser());
 
 app.use(
-    cors({
-        origin: "http://localhost:8000",
-        credentials: true,
-    }),
+  cors({
+    origin: "http://localhost:8000",
+    credentials: true,
+  }),
 );
 
 app.use("/api/auth", auth);

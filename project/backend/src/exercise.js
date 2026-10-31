@@ -5,51 +5,51 @@ import User from "./models/User.js";
 const exercise = Router();
 
 exercise.get("/", authorize, async (request, response) => {
-    const user = await User.findById(request.user.userId);
-    response.send(user.exercises);
+  const user = await User.findById(request.user.userId);
+  response.send(user.exercises);
 });
 
 exercise.put("/", authorize, async (request, response) => {
-    const exercise = request.body.exercise;
+  const exercise = request.body.exercise;
 
-    if (!exercise) {
-        return response.status(400).send({ message: "bad request" });
-    }
+  if (!exercise) {
+    return response.status(400).send({ message: "bad request" });
+  }
 
-    const token = request.user;
+  const token = request.user;
 
-    const user = await User.findById(token.userId);
+  const user = await User.findById(token.userId);
 
-    user.exercises.push(exercise);
+  user.exercises.push(exercise);
 
-    try {
-        user.save();
-        return response.send(user.exercises);
-    } catch (error) {
-        return response.status(400).send({ message: error.message });
-    }
+  try {
+    user.save();
+    return response.send(user.exercises);
+  } catch (error) {
+    return response.status(400).send({ message: error.message });
+  }
 });
 
 exercise.delete("/", authorize, async (request, response) => {
-    if (!request.body.exercise) {
-        return response.status(400).send({ message: "bad request" });
-    }
+  if (!request.body.exercise) {
+    return response.status(400).send({ message: "bad request" });
+  }
 
-    const token = request.user;
+  const token = request.user;
 
-    const user = await User.findById(token.userId);
+  const user = await User.findById(token.userId);
 
-    if (!user.exercises.includes(request.body.exercise)) {
-        return response.status(404).send({ message: "exercise not found" });
-    }
+  if (!user.exercises.includes(request.body.exercise)) {
+    return response.status(404).send({ message: "exercise not found" });
+  }
 
-    user.exercises = user.exercises.filter(
-        (exercise) => request.body.exercise !== exercise,
-    );
+  user.exercises = user.exercises.filter(
+    (exercise) => request.body.exercise !== exercise,
+  );
 
-    user.save();
+  user.save();
 
-    response.send(user.exercises);
+  response.send(user.exercises);
 });
 
 export default exercise;
