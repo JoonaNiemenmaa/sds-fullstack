@@ -1,16 +1,31 @@
-const Card = ({ workout }) => {
-    const date = new Date(workout.createdAt);
-    return (
-        <div className="workout-card">
-            <h5>Workout on {date.toLocaleString()}</h5>
-            <h5>Sets</h5>
-            <ol>
-                {workout.sets.map((set, index) => (
-                    <li key={index}>{`${set.exercise} ${set.reps} reps`}</li>
-                ))}
-            </ol>
-        </div>
-    );
+import "./card.css";
+
+const WorkoutCard = ({ workout, setWorkout }) => {
+  const date = new Date(workout.createdAt);
+  const exercises = [];
+
+  for (const set of workout.sets) {
+    if (!exercises.includes(set.exercise)) exercises.push(set.exercise);
+  }
+
+  let exercisesString = "";
+
+  for (let i = 0; i < exercises.length; i++) {
+    if (i === exercises.length - 1) {
+      exercisesString += `${exercises[i]}`;
+    } else if (i === exercises.length - 2) {
+      exercisesString += `${exercises[i]} & `;
+    } else {
+      exercisesString += `${exercises[i]}, `;
+    }
+  }
+
+  return (
+    <div onClick={() => setWorkout(workout)} className="workout-card">
+      <h4>Workout on {date.toLocaleDateString()}</h4>
+      <p>{exercisesString}</p>
+    </div>
+  );
 };
 
-export default Card;
+export default WorkoutCard;

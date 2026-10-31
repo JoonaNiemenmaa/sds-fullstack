@@ -13,31 +13,25 @@ import "./style.css";
 import "./colors.css";
 
 const App = () => {
-    const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null);
 
-    return (
-        <BrowserRouter>
-            <AuthContext value={user}>
-                <NavBar setUser={setUser} />
-                <div className="content">
-                    <Routes>
-                        <Route
-                            path="/login"
-                            element={<Login setUser={setUser} />}
-                        />
-                        <Route path="/register" element={<Register />} />
-                        <Route
-                            path="/"
-                            element={<CheckLogin setUser={setUser} />}
-                        >
-                            <Route index element={<History />} />
-                            <Route path="create" element={<Create />} />
-                        </Route>
-                    </Routes>
-                </div>
-            </AuthContext>
-        </BrowserRouter>
-    );
+  return (
+    <BrowserRouter>
+      <AuthContext value={user}>
+        <NavBar setUser={setUser} />
+        <div className="content">
+          <Routes>
+            <Route path="/login" element={<Login setUser={setUser} />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/" element={<CheckLogin setUser={setUser} />}>
+              <Route index element={<History />} />
+              <Route path="create" element={<Create />} />
+            </Route>
+          </Routes>
+        </div>
+      </AuthContext>
+    </BrowserRouter>
+  );
 };
 
 export default App;

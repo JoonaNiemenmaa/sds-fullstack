@@ -1,0 +1,49 @@
+.create-form {
+  display: flex;
+  align-items: center;
+}
+
+.create-form input {
+  margin: 8px;
+  width: 90px;
+}
+
+.create-form button {
+  flex: 0 0 auto;
+}
+
+.create-form label {
+  width: min-content;
+}
+
+.finish-button {
+  display: block;
+  margin: 8px auto;
+
+  border: none;
+}
+
+.errors {
+  margin: 8px auto;
+}
+
+.delete-set-button {
+  background-color: var(--red);
+  padding: 8px 12px;
+}
+
+.sets-table {
+  margin: 8px auto;
+  width: fit-content;
+}
+
+.sets-table-data {
+  text-align: center;
+  font-size: 18px;
+  padding: 4px 16px;
+}
+
+.sets-table-head {
+  font-size: 20px;
+  padding: 4px 16px;
+}

@@ -1,0 +1,16 @@
+.history-content {
+  display: grid;
+  grid-template-columns: 25% 75%;
+}
+
+.index-buttons,
+.workout-cards {
+  width: 300px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-header {
+  margin: 8px;
+}

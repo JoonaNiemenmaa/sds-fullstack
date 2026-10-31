@@ -1,0 +1,22 @@
+.workout-card {
+  margin: 8px;
+  padding: 8px;
+
+  background-color: var(--background-alt);
+
+  border-radius: 4px;
+  border: 2px solid var(--foreground);
+}
+
+.workout-card:hover {
+  cursor: pointer;
+}
+
+.workout-card h4 {
+  text-align: center;
+}
+
+.workout-card p {
+  text-align: center;
+  font-size: 16px;
+}

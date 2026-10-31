@@ -3,44 +3,56 @@ import { useContext, useEffect, useState } from "react";
 
 import AuthContext from "../AuthContext";
 import constants from "../constants";
-import Card from "../components/Card";
+import WorkoutCard from "../components/Card";
+import WorkoutView from "../components/WorkoutView";
 
-import "../history.css";
+import "./history.css";
 
 const History = () => {
-    const navigate = useNavigate();
-    const user = useContext(AuthContext);
-    const [workouts, setWorkouts] = useState([]);
+  const navigate = useNavigate();
+  const user = useContext(AuthContext);
+  const [workout, setWorkout] = useState(null);
+  const [workouts, setWorkouts] = useState([]);
 
-    useEffect(() => {
-        if (!user) return;
+  useEffect(() => {
+    if (!user) return;
 
-        const fetchWorkouts = async () => {
-            const url = `${constants.base_url}/api/workout`;
-            try {
-                const response = await fetch(url, {
-                    credentials: "include",
-                });
-                const json = await response.json();
-                setWorkouts(json);
-            } catch (error) {
-                console.error(error);
-            }
-        };
+    const fetchWorkouts = async () => {
+      const url = `${constants.base_url}/api/workout`;
+      try {
+        const response = await fetch(url, {
+          credentials: "include",
+        });
+        const json = await response.json();
+        setWorkouts(json);
+        if (json[0]) setWorkout(json[0]);
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
-        fetchWorkouts();
-    }, [user, navigate]);
+    fetchWorkouts();
+  }, [user, navigate]);
 
-    return (
-        <>
-            <h2 className="history-header">History</h2>
-            <div className="workout-cards">
-                {workouts.map((workout, index) => (
-                    <Card key={index} workout={workout} />
-                ))}
-            </div>
-        </>
-    );
+  return (
+    <>
+      <h2 className="history-header">History</h2>
+      <div className="history-content">
+        <div className="workout-cards">
+          {workouts.map((workout, index) => (
+            <WorkoutCard
+              key={index}
+              workout={workout}
+              setWorkout={setWorkout}
+            />
+          ))}
+        </div>
+        <div className="workout-view">
+          <WorkoutView workout={workout} />
+        </div>
+      </div>
+    </>
+  );
 };
 
 export default History;
