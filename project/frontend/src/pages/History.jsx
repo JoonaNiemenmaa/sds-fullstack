@@ -11,7 +11,7 @@ import "./history.css";
 const History = () => {
   const navigate = useNavigate();
   const user = useContext(AuthContext);
-  const [workout, setWorkout] = useState(null);
+  const [selected, setWorkout] = useState(null);
   const [workouts, setWorkouts] = useState([]);
 
   useEffect(() => {
@@ -44,11 +44,12 @@ const History = () => {
               key={index}
               workout={workout}
               setWorkout={setWorkout}
+              selected={selected === workout}
             />
           ))}
         </div>
         <div className="workout-view">
-          <WorkoutView workout={workout} />
+          <WorkoutView workout={selected} />
         </div>
       </div>
     </>

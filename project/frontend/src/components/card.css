@@ -5,10 +5,14 @@
   background-color: var(--background-alt);
 
   border-radius: 4px;
-  border: 2px solid var(--foreground);
+}
+
+.workout-card.selected {
+  outline: 2px solid var(--foreground);
 }
 
 .workout-card:hover {
+  outline: 2px solid var(--foreground);
   cursor: pointer;
 }
 

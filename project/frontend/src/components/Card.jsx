@@ -1,6 +1,6 @@
 import "./card.css";
 
-const WorkoutCard = ({ workout, setWorkout }) => {
+const WorkoutCard = ({ workout, setWorkout, selected }) => {
   const date = new Date(workout.createdAt);
   const exercises = [];
 
@@ -20,8 +20,12 @@ const WorkoutCard = ({ workout, setWorkout }) => {
     }
   }
 
+  let classes = "workout-card";
+
+  if (selected) classes += " selected";
+
   return (
-    <div onClick={() => setWorkout(workout)} className="workout-card">
+    <div onClick={() => setWorkout(workout)} className={classes}>
       <h4>Workout on {date.toLocaleDateString()}</h4>
       <p>{exercisesString}</p>
     </div>
