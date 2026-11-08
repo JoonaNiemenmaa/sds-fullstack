@@ -13,7 +13,7 @@ body {
 }
 
 .content {
-  width: min-content;
+  width: 600px;
   max-width: 100%;
   margin: auto;
 }

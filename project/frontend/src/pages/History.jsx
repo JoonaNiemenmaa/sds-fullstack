@@ -36,17 +36,19 @@ const History = () => {
 
   return (
     <>
-      <h2 className="history-header">History</h2>
       <div className="history-content">
-        <div className="workout-cards">
-          {workouts.map((workout, index) => (
-            <WorkoutCard
-              key={index}
-              workout={workout}
-              setWorkout={setWorkout}
-              selected={selected === workout}
-            />
-          ))}
+        <div className="history">
+          <h2 className="history-header">History</h2>
+          <div className="workout-cards">
+            {workouts.map((workout, index) => (
+              <WorkoutCard
+                key={index}
+                workout={workout}
+                setWorkout={setWorkout}
+                selected={selected === workout}
+              />
+            ))}
+          </div>
         </div>
         <div className="workout-view">
           <WorkoutView workout={selected} />

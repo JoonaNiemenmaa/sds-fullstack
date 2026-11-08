@@ -1,14 +1,30 @@
 .history-content {
   display: grid;
-  grid-template-columns: 25% 75%;
+
+  grid-template-columns: 100%;
+
+  @media (min-width: 600px) {
+    grid-template-columns: 40% auto;
+  }
 }
 
 .index-buttons,
 .workout-cards {
-  width: 300px;
   max-width: 100%;
   display: flex;
   flex-direction: column;
+}
+
+.workout-view {
+}
+
+.history {
+  margin: 0px auto;
+}
+
+.workout-cards {
+  height: 600px;
+  overflow-y: auto;
 }
 
 .history-header {
