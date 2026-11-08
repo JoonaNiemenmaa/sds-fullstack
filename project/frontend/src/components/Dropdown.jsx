@@ -1,12 +1,15 @@
+import { useNavigate } from "react-router";
+
 import "./dropdown.css";
 
-const Dropdown = ({ choices, currentChoice, setChoice }) => {
+const ExercisesDropdown = ({ choices, currentChoice, setChoice }) => {
+  const navigate = useNavigate();
   return (
     <div className="dropdown">
       {currentChoice}
-      <ul className="dropdown-menu">
+      <div className="dropdown-menu">
         {choices.map((choice, index) => (
-          <li
+          <div
             className="dropdown-choice"
             key={index}
             onClick={() => {
@@ -14,11 +17,19 @@ const Dropdown = ({ choices, currentChoice, setChoice }) => {
             }}
           >
             {choice}
-          </li>
+          </div>
         ))}
-      </ul>
+        <div>
+          <button
+            onClick={() => navigate("/exercises")}
+            className="dropdown-add-exercise"
+          >
+            +
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
 
-export default Dropdown;
+export default ExercisesDropdown;

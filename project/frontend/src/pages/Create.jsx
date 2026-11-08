@@ -1,9 +1,9 @@
-import { useContext, useState, useEffect } from "react";
+import { useContext, useState } from "react";
 import config from "../constants";
 import { useNavigate } from "react-router";
 
 import AuthContext from "../AuthContext";
-import Dropdown from "../components/Dropdown";
+import ExercisesDropdown from "../components/Dropdown";
 import Error from "../components/Errors";
 
 import "./create.css";
@@ -21,6 +21,8 @@ const Create = () => {
     const reps = parseInt(formData.get("reps"));
     const rest = parseInt(formData.get("rest"));
 
+    if (!choice || !reps || !rest) return;
+
     const newSets = sets.map((set) => set);
 
     newSets.push({
@@ -34,7 +36,6 @@ const Create = () => {
   };
 
   const finishWorkout = async () => {
-    console.log(sets);
     const response = await fetch(`${config.base_url}/api/workout`, {
       method: "POST",
       credentials: "include",
@@ -64,7 +65,7 @@ const Create = () => {
   return (
     <>
       <form className="create-form" action={addSet}>
-        <Dropdown
+        <ExercisesDropdown
           choices={user ? user.exercises : []}
           currentChoice={selected}
           setChoice={setChoice}

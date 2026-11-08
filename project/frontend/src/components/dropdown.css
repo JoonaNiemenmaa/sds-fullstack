@@ -1,4 +1,10 @@
 .dropdown {
+  text-align: center;
+
+  height: 30px;
+  width: 90px;
+  min-width: fit-content;
+
   position: relative;
 
   padding: 4px;
@@ -14,18 +20,35 @@
   top: 100%;
   left: -1px;
 
+  width: 90px;
+  min-width: fit-content;
+
   padding: 4px;
   border-radius: 4px;
 
   background-color: inherit;
   list-style: none;
+
+  box-shadow: 2px 2px 8px 0 black;
+}
+
+.dropdown-choice {
+  padding: 4px;
 }
 
 .dropdown-choice:hover {
-  background-color: var(--background);
+  /* background-color: var(--background);*/
+  border-radius: 4px;
+  outline: 2px solid var(--foreground);
 }
 
 .dropdown:hover .dropdown-menu,
 .dropdown-menu:hover {
   display: block;
+}
+
+.dropdown-add-exercise {
+  margin-top: 8px;
+  padding: 2px;
+  width: 100%;
 }

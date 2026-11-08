@@ -11,6 +11,7 @@ import CheckLogin from "./components/CheckLogin";
 
 import "./style.css";
 import "./colors.css";
+import Exercises from "./pages/Exercises";
 
 const App = () => {
   const [user, setUser] = useState(null);
@@ -26,6 +27,7 @@ const App = () => {
             <Route path="/" element={<CheckLogin setUser={setUser} />}>
               <Route index element={<History />} />
               <Route path="create" element={<Create />} />
+              <Route path="exercises" element={<Exercises />} />
             </Route>
           </Routes>
         </div>

@@ -9,6 +9,9 @@ const NavLinks = () => {
       <NavLink className="nav-link" to="/create">
         Start workout
       </NavLink>
+      <NavLink className="nav-link" to="/exercises">
+        Exercises
+      </NavLink>
     </div>
   );
 };

@@ -1,0 +1,7 @@
+.exercise-list-item:hover {
+  cursor: pointer;
+}
+
+.selected {
+  text-decoration: underline;
+}

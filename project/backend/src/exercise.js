@@ -31,20 +31,20 @@ exercise.put("/", authorize, async (request, response) => {
 });
 
 exercise.delete("/", authorize, async (request, response) => {
-  if (!request.body.exercise) {
+  if (!request.body.exercises)
     return response.status(400).send({ message: "bad request" });
-  }
 
   const token = request.user;
 
   const user = await User.findById(token.userId);
 
-  if (!user.exercises.includes(request.body.exercise)) {
-    return response.status(404).send({ message: "exercise not found" });
+  for (const exercise of request.body.exercises) {
+    if (!user.exercises.includes(exercise))
+      return response.status(404).send({ message: `${exercise} not found` });
   }
 
   user.exercises = user.exercises.filter(
-    (exercise) => request.body.exercise !== exercise,
+    (exercise) => !request.body.exercises.includes(exercise),
   );
 
   user.save();
