@@ -15,8 +15,6 @@ const History = () => {
   const [workouts, setWorkouts] = useState([]);
 
   useEffect(() => {
-    if (!user) return;
-
     const fetchWorkouts = async () => {
       const url = `${constants.base_url}/api/workout`;
       try {
@@ -24,8 +22,11 @@ const History = () => {
           credentials: "include",
         });
         const json = await response.json();
+        json.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
         setWorkouts(json);
         if (json[0]) setWorkout(json[0]);
+
+        return workouts;
       } catch (error) {
         console.error(error);
       }
