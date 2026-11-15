@@ -11,7 +11,7 @@ import "./history.css";
 const History = () => {
   const navigate = useNavigate();
   const user = useContext(AuthContext);
-  const [selected, setWorkout] = useState(null);
+  const [selected, setSelected] = useState(null);
   const [workouts, setWorkouts] = useState([]);
 
   useEffect(() => {
@@ -24,7 +24,8 @@ const History = () => {
         const json = await response.json();
         json.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
         setWorkouts(json);
-        if (json[0]) setWorkout(json[0]);
+
+        if (json[0] && !selected) setSelected(json[0]);
 
         return workouts;
       } catch (error) {
@@ -45,7 +46,7 @@ const History = () => {
               <WorkoutCard
                 key={index}
                 workout={workout}
-                setWorkout={setWorkout}
+                setWorkout={setSelected}
                 selected={selected === workout}
               />
             ))}
