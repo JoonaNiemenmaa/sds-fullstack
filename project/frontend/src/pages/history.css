@@ -15,16 +15,22 @@
   flex-direction: column;
 }
 
-.workout-view {
-}
-
 .history {
   margin: 0px auto;
+
+  order: 2;
+
+  @media (min-width: 600px) {
+    order: -1;
+  }
 }
 
 .workout-cards {
   height: 600px;
-  overflow-y: auto;
+
+  @media (min-width: 600px) {
+    overflow-y: auto;
+  }
 }
 
 .history-header {
