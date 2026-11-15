@@ -3,10 +3,7 @@
   width: fit-content;
   display: flex;
   align-items: center;
-}
-
-.create-form * {
-  margin: 8px;
+  gap: 16px;
 }
 
 .create-form input {

@@ -37,7 +37,6 @@
 }
 
 .dropdown-choice:hover {
-  /* background-color: var(--background);*/
   border-radius: 4px;
   outline: 2px solid var(--foreground);
 }
@@ -48,7 +47,7 @@
 }
 
 .dropdown-add-exercise {
-  margin-top: 8px;
+  margin: 8px 0 0 0;
   padding: 2px;
   width: 100%;
 }
