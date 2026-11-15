@@ -13,7 +13,7 @@ const Exercises = () => {
   const [selected, setSelected] = useState([]);
 
   useEffect(() => {
-    const updateExercises = async () => {
+    const getExercises = async () => {
       const response = await fetch(`${constants.base_url}/api/exercise`, {
         credentials: "include",
       });
@@ -28,7 +28,7 @@ const Exercises = () => {
       setExercises(json);
     };
 
-    updateExercises();
+    getExercises();
   }, []);
 
   const putExercises = async (formData) => {
@@ -81,19 +81,22 @@ const Exercises = () => {
 
   return (
     <div>
-      <form action={putExercises}>
-        <label htmlFor="exercise">Exercise</label>
-        <input name="exercise" type="text" />
+      <form className="exercises-form" action={putExercises}>
+        <input placeholder="exercise" name="exercise" type="text" />
         <button type="submit">Add exercise</button>
+        <button
+          className="exercises-delete-button"
+          type="button"
+          onClick={deleteExercises}
+        >
+          Delete selected
+        </button>
       </form>
-      <button type="button" onClick={deleteExercises}>
-        Delete selected
-      </button>
       <Error error={error} />
       <ul className="exercises-list">
         {exercises.map((exercise, index) => (
           <li
-            className={`exercise-list-item ${selected.includes(exercise) ? "selected" : ""}`}
+            className={`exercises-list-item ${selected.includes(exercise) ? "selected" : ""}`}
             key={index}
 
             onClick={() => {

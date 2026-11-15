@@ -39,8 +39,7 @@ input {
 
   color: var(--foreground);
 
-  padding: 4px;
-  height: 30px;
+  padding: 10px;
 
   white-space: nowrap;
   background-color: var(--background-alt);

@@ -1,7 +1,31 @@
-.exercise-list-item:hover {
+.exercises-form {
+  margin: 16px;
+}
+
+.exercises-form * {
+  margin: 8px;
+}
+
+.exercises-list {
+  margin: 8px auto;
+  list-style: none;
+}
+
+.exercises-list-item {
+  font-size: 18px;
+  margin: 8px;
+  padding: 12px;
+  border-bottom: 2px solid var(--background-alt);
+}
+
+.exercises-list .exercises-list-item:hover {
   cursor: pointer;
 }
 
 .selected {
-  text-decoration: underline;
+  border-bottom: 2px solid var(--cyan);
+}
+
+.exercises-delete-button {
+  background: var(--red);
 }

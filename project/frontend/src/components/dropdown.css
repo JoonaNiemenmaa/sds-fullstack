@@ -1,13 +1,13 @@
 .dropdown {
   text-align: center;
 
-  height: 30px;
+  height: 40px;
   width: 90px;
   min-width: fit-content;
 
   position: relative;
 
-  padding: 4px;
+  padding: 10px;
   border-radius: 4px;
 
   background-color: var(--background-alt);
