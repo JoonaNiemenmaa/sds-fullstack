@@ -5,17 +5,16 @@
   align-items: center;
 }
 
-.create-form input {
+.create-form * {
   margin: 8px;
-  width: 90px;
+}
+
+.create-form input {
+  width: 100px;
 }
 
 .create-form button {
   flex: 0 0 auto;
-}
-
-.create-form label {
-  width: min-content;
 }
 
 .finish-button {

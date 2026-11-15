@@ -59,15 +59,14 @@ const Create = () => {
     navigate("/");
   };
 
-  const [choice, setChoice] = useState(null);
-  const selected = choice ?? user?.exercises?.[0] ?? "";
+  const [choice, setChoice] = useState(user?.exercises?.[0] ?? "");
 
   return (
     <>
       <form className="create-form" action={addSet}>
         <ExercisesDropdown
           choices={user ? user.exercises : []}
-          currentChoice={selected}
+          currentChoice={choice}
           setChoice={setChoice}
         />
 

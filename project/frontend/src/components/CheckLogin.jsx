@@ -12,7 +12,6 @@ const CheckLogin = ({ setUser }) => {
 
     const fetchUser = async () => {
       try {
-        console.log("setting user");
         const url = `${constants.base_url}/api/auth/user`;
 
         const response = await fetch(url, {
@@ -22,6 +21,8 @@ const CheckLogin = ({ setUser }) => {
         if (!response.ok) return null;
 
         const user = await response.json();
+
+        user.setUser = setUser;
 
         setUser(user);
 
@@ -37,6 +38,7 @@ const CheckLogin = ({ setUser }) => {
   }, [navigate, user, setUser]);
 
   if (!user) return null;
+
   return <Outlet />;
 };
 

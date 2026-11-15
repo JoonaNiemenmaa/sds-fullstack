@@ -21,6 +21,7 @@ const ExercisesDropdown = ({ choices, currentChoice, setChoice }) => {
         ))}
         <div>
           <button
+            type="button"
             onClick={() => navigate("/exercises")}
             className="dropdown-add-exercise"
           >

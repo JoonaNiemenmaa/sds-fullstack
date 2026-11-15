@@ -1,35 +1,16 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 
 import Error from "../components/Errors";
-
 import constants from "../constants";
-import { useEffect } from "react";
+import AuthContext from "../AuthContext";
 
 import "./exercises.css";
 
 const Exercises = () => {
+  const user = useContext(AuthContext);
+
   const [error, setError] = useState("");
-  const [exercises, setExercises] = useState([]);
   const [selected, setSelected] = useState([]);
-
-  useEffect(() => {
-    const getExercises = async () => {
-      const response = await fetch(`${constants.base_url}/api/exercise`, {
-        credentials: "include",
-      });
-
-      const json = await response.json();
-
-      if (!response.ok) {
-        setError(json.message);
-        return;
-      }
-
-      setExercises(json);
-    };
-
-    getExercises();
-  }, []);
 
   const putExercises = async (formData) => {
     const exercise = formData.get("exercise");
@@ -52,7 +33,11 @@ const Exercises = () => {
       return;
     }
 
-    setExercises(json);
+    const newUser = { ...user };
+
+    newUser.exercises = json;
+
+    user.setUser(newUser);
   };
 
   const deleteExercises = async () => {
@@ -76,7 +61,11 @@ const Exercises = () => {
 
     setSelected([]);
 
-    setExercises(json);
+    const newUser = { ...user };
+
+    newUser.exercises = json;
+
+    user.setUser(newUser);
   };
 
   return (
@@ -94,7 +83,7 @@ const Exercises = () => {
       </form>
       <Error error={error} />
       <ul className="exercises-list">
-        {exercises.map((exercise, index) => (
+        {user?.exercises.map((exercise, index) => (
           <li
             className={`exercises-list-item ${selected.includes(exercise) ? "selected" : ""}`}
             key={index}
