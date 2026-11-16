@@ -1,3 +1,6 @@
+import url from "node:url";
+import path from "node:path";
+
 import express from "express";
 import mongoose from "mongoose";
 import cors from "cors";
@@ -7,6 +10,9 @@ import auth from "./src/auth.js";
 import workout from "./src/workout.js";
 import handleError from "./src/error.js";
 import exercise from "./src/exercise.js";
+
+const __filename = url.fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/testdb";
@@ -29,6 +35,12 @@ app.use(
 app.use("/api/auth", auth);
 app.use("/api/workout", workout);
 app.use("/api/exercise", exercise);
+
+app.use(express.static(path.join(__dirname, "index")));
+
+app.get("*path", (request, response) => {
+  return response.sendFile(path.join(__dirname, "index", "index.html"));
+});
 
 app.use(handleError);
 

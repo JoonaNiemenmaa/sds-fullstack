@@ -25,14 +25,19 @@ auth.post("/register", async (request, response) => {
   });
 
   try {
-    await workout.save();
+    await newUser.save();
     return response.status(201).json({
       message: "user registered successfully",
     });
   } catch (error) {
-    const errors = Object.values(error.errors);
-    const message = errors.length > 0 ? errors[0].message : error.message;
-    return response.status(400).send({ message: message });
+    if (error.errors) {
+      const errors = Object.values(error.errors);
+      const message = errors.length > 0 ? errors[0].message : error.message;
+
+      return response.status(400).send({ message: message });
+    } else {
+      return response.status(400).send({ message: error.message });
+    }
   }
 });
 

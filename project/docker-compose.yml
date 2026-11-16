@@ -1,0 +1,11 @@
+services:
+    workout-tracker:
+        build: .
+        ports:
+            - "3000:3000"
+        depends_on:
+            mongodb:
+                condition: service_started
+
+    mongodb:
+        image: mongo:7

@@ -39,6 +39,8 @@ const Login = ({ setUser }) => {
 
     const user = await response.json();
 
+    user.setUser = setUser;
+
     setUser(user);
 
     navigate("/");
