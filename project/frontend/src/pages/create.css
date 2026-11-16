@@ -38,10 +38,12 @@
 .sets-table-data {
   text-align: center;
   font-size: 18px;
-  padding: 4px 16px;
+  padding: 12px;
+  margin: 8px;
 }
 
 .sets-table-head {
   font-size: 20px;
-  padding: 4px 16px;
+  padding: 12px;
+  margin: 8px;
 }

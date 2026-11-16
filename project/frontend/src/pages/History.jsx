@@ -52,9 +52,7 @@ const History = () => {
             ))}
           </div>
         </div>
-        <div className="workout-view">
-          <WorkoutView workout={selected} />
-        </div>
+        <WorkoutView workout={selected} />
       </div>
     </>
   );

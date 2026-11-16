@@ -11,16 +11,23 @@
 .sets-table-data {
   text-align: center;
   font-size: 18px;
-  padding: 4px 16px;
+  padding: 12px;
+  margin: 8px;
 }
 
 .sets-table-head {
   font-size: 20px;
-  padding: 4px 16px;
+  padding: 12px;
+  margin: 8px;
 }
 
 .delete-button {
   display: block;
   margin: 16px auto;
   background-color: var(--red);
+}
+
+.workout-view-no-workout {
+  text-align: center;
+  align-self: center;
 }

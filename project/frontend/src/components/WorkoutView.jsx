@@ -1,7 +1,7 @@
 import "./workoutview.css";
 
 const WorkoutView = ({ workout }) => {
-  if (!workout) return <h2>No workout</h2>;
+  if (!workout) return <h3 className="workout-view-no-workout">No workout</h3>;
   const date = new Date(workout.createdAt);
   return (
     <div className="sets-view">
