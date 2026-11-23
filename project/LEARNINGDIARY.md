@@ -11,3 +11,4 @@ As I lost the original learning diary during development I can't cover everythin
 - From the nodejs video an useful part of it was learning the difference between the old CommonJS modules and the newer ESModules.
 - The most interesting thing from the expressjs video was learning how to create an error handler for an expressjs app.
 - For React I skipped the video and went straight to documentation. I followed the 'Create a tic-tac-toe' -tutorial it had to refresh on the basics. I also now have a better handle on how and when useEffect should be used.
+- Learning how cookies worked was seriously useful. A httpOnly cookie turned out to be a far better place to store a login token when compared to localStorage or just React state.
