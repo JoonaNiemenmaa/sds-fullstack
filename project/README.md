@@ -2,9 +2,7 @@
 
 This is a workout tracking mern-application and my submission for the Software Development Skills: Full-Stack couse at LUT.
 
-Learning diary can be found [here](./LEARNINGDIARY.md)
-
-Demonstration video can be found [here](<>)
+Project demonstration video can be found [here](<>)
 
 ## Features
 
