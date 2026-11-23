@@ -8,6 +8,7 @@ import cookieParser from "cookie-parser";
 
 import auth from "./src/auth.js";
 import workout from "./src/workout.js";
+import stats from "./src/stats.js";
 import handleError from "./src/error.js";
 import exercise from "./src/exercise.js";
 
@@ -35,6 +36,7 @@ app.use(
 app.use("/api/auth", auth);
 app.use("/api/workout", workout);
 app.use("/api/exercise", exercise);
+app.use("/api/stats", stats);
 
 app.use(express.static(path.join(__dirname, "index")));
 

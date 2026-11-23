@@ -63,7 +63,6 @@ auth.post("/login", async (request, response) => {
   const payload = {
     userId: user._id,
     username: user.username,
-    exercises: user.exercises,
   };
 
   const token = jwt.sign(payload, process.env.SECRET || "peanuts");

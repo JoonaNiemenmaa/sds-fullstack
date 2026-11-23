@@ -3,6 +3,8 @@ import { useState } from "react";
 
 import History from "./pages/History";
 import Login from "./pages/Login";
+import Exercises from "./pages/Exercises";
+import Stats from "./pages/Stats";
 import Register from "./pages/Register";
 import AuthContext from "./AuthContext";
 import NavBar from "./components/NavBar";
@@ -11,7 +13,6 @@ import CheckLogin from "./components/CheckLogin";
 
 import "./style.css";
 import "./colors.css";
-import Exercises from "./pages/Exercises";
 
 const App = () => {
   const [user, setUser] = useState(null);
@@ -28,6 +29,7 @@ const App = () => {
               <Route index element={<History />} />
               <Route path="create" element={<Create />} />
               <Route path="exercises" element={<Exercises />} />
+              <Route path="stats" element={<Stats />} />
             </Route>
           </Routes>
         </div>

@@ -11,6 +11,7 @@ Demonstration video can be found [here](<>)
 - Users with registration and login via JWT and persistent logins with cookies
 - Record your workouts with workout types, sets, reps and amount of rest between sets
 - Add or remove your own exercise types
+- View statistics for individual exercises
 
 ## Running the application
 

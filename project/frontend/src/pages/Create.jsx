@@ -1,20 +1,39 @@
-import { useContext, useState } from "react";
+import { useEffect, useState } from "react";
 import config from "../constants";
 import { useNavigate } from "react-router";
 
-import AuthContext from "../AuthContext";
+import constants from "../constants";
 import ExercisesDropdown from "../components/Dropdown";
 import Error from "../components/Errors";
 
 import "./create.css";
 
 const Create = () => {
-  const user = useContext(AuthContext);
   const [sets, setSets] = useState(
     JSON.parse(localStorage.getItem("sets")) || [],
   );
   const [error, setError] = useState("");
   const navigate = useNavigate();
+
+  const [exercises, setExercises] = useState([]);
+  const [choice, setChoice] = useState(exercises[0] ?? "");
+
+  useEffect(() => {
+    const fetchExercises = async () => {
+      const response = await fetch(`${constants.base_url}/api/exercise/`, {
+        credentials: "include",
+      });
+
+      if (!response.ok) return;
+
+      const json = await response.json();
+
+      setExercises(json);
+      setChoice(json[0] ?? "");
+    };
+
+    fetchExercises();
+  }, []);
 
   const addSet = (formData) => {
     const exercise = choice;
@@ -59,13 +78,11 @@ const Create = () => {
     navigate("/");
   };
 
-  const [choice, setChoice] = useState(user?.exercises?.[0] ?? "");
-
   return (
     <>
       <form className="create-form" action={addSet}>
         <ExercisesDropdown
-          choices={user ? user.exercises : []}
+          choices={exercises}
           currentChoice={choice}
           setChoice={setChoice}
         />

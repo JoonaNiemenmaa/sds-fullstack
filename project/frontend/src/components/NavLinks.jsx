@@ -12,6 +12,9 @@ const NavLinks = () => {
       <NavLink className="nav-link" to="/exercises">
         Exercises
       </NavLink>
+      <NavLink className="nav-link" to="/stats">
+        Stats
+      </NavLink>
     </div>
   );
 };
