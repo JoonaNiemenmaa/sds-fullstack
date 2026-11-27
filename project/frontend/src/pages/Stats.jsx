@@ -53,8 +53,6 @@ const Stats = () => {
     if (exercise) fetchStats();
   }, [exercise]);
 
-  console.log(stats);
-
   return (
     <div>
       <ExercisesDropdown

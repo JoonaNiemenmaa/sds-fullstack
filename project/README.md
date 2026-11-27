@@ -2,7 +2,7 @@
 
 This is a workout tracking mern-application and my submission for the Software Development Skills: Full-Stack couse at LUT.
 
-Project demonstration video can be found [here](<>)
+Project demonstration video can be found [here](https://lut-my.sharepoint.com/:v:/g/personal/joona_niemenmaa_student_lut_fi/IQBHWD7rhaHMTKQiN3rcptM0Ac4NSyWelApABVQJDUFH9so?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=DxSPR8)
 
 ## Features
 
