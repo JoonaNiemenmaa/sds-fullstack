@@ -8,6 +8,5 @@ FROM node:26.13
 WORKDIR /app
 COPY --from=build-frontend /build/dist /app/index
 COPY ./backend .
-COPY .env .
 RUN npm ci
 CMD ["npm", "run", "start"]
