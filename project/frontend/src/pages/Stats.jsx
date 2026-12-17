@@ -63,6 +63,7 @@ const Stats = () => {
       {stats?.totalReps > 0 ? (
         <>
           <p className="stats-paragraph">{`Most reps: ${stats.mostReps} Total reps: ${stats.totalReps}`}</p>
+          <p className="stats-paragraph">Most reps per day</p>
           <LineChart
             style={{
               width: "100%",
@@ -90,6 +91,7 @@ const Stats = () => {
             <YAxis width={30} dataKey="mostReps" />
             <XAxis dataKey="date" />
           </LineChart>
+          <p className="stats-paragraph">Total reps per day</p>
           <LineChart
             style={{ width: "100%", aspectRatio: 1.618, maxWidth: 600 }}
             responsive
